@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141515">
+<title>Five-Star Heroes in a Six-Star World · Anime Style Book</title>
+<style>
+*{box-sizing:border-box}html{background:#141515;color-scheme:dark}body{margin:0}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vw,12px);max-width:1700px;padding:clamp(6px,1.4vw,24px);margin:auto}a,img{display:block;width:100%}a:focus-visible,button:focus-visible{outline:3px solid #ffd68a;outline-offset:2px}dialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:#101111;color:white}dialog[open]{display:grid;place-items:center}dialog img{width:100%;height:100%;object-fit:contain;min-height:0}button{position:absolute;width:46px;height:46px;border:1px solid #ffffff60;border-radius:50%;background:#131515bd;color:white;font:28px/1 system-ui;cursor:pointer}button:disabled{visibility:hidden}#close{right:14px;top:14px}#prev{left:14px;top:calc(50% - 23px)}#next{right:14px;top:calc(50% - 23px)}body:has(dialog[open]){overflow:hidden}@media(max-width:700px){main{grid-template-columns:1fr;max-width:560px}#prev,#next{top:auto;bottom:18px}}
+nav{padding:12px clamp(6px,1.4vw,24px) 0;max-width:1700px;margin:auto}nav a{display:inline-grid;width:44px;height:44px;place-items:center;color:#faf7ec;border:1px solid #555;border-radius:50%}nav svg{width:18px}
+main img{height:auto}
+</style>
+<nav aria-label="Album navigation"><a href="../" aria-label="All series" title="All series"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h7v7H1zm11 0h7v7h-7zM1 12h7v7H1zm11 0h7v7h-7z"/></svg></a></nav>
+<main aria-label="Five-Star Heroes in a Six-Star World concept album">
+  <a id="castle-road" href="art/01-castle-road.jpg"><img src="art/01-castle-road.jpg" alt="Townspeople look to the lone Hero on the castle road beneath the four Evil Lords’ banners." width="508" height="336"></a>
+  <a id="five-stars" href="art/02-five-stars.jpg"><img src="art/02-five-stars.jpg" alt="Villagers gather around the Hero’s armor. Five gold stars sit above a completely filled progress bar." width="508" height="336"></a>
+  <a id="four-lords" href="art/03-four-lords.jpg"><img src="art/03-four-lords.jpg" alt="The Hero faces four figures on the dais: a horned knight, an antlered queen, an owl-masked sorcerer and a blue-cloaked lord." width="508" height="336"></a>
+  <a id="fifth-chair" href="art/04-fifth-chair.jpg"><img src="art/04-fifth-chair.jpg" alt="The horned knight pulls out a fifth chair. Tea is already poured for the startled Hero." width="508" height="336" loading="lazy"></a>
+  <a id="agreement" href="art/05-agreement.jpg"><img src="art/05-agreement.jpg" alt="The Hero shakes the horned knight’s hand while the other three lords look on." width="508" height="336" loading="lazy"></a>
+  <a id="ascension" href="art/06-ascension.jpg"><img src="art/06-ascension.jpg" alt="Each of the five takes one point of a glowing star as a portal opens at its center." width="508" height="336" loading="lazy"></a>
+  <a id="next-world" href="art/07-next-world.jpg"><img src="art/07-next-world.jpg" alt="The five look up at a bright city of floating islands, crowded bridges and riders on flying fish." width="508" height="336" loading="lazy"></a>
+  <a id="level-one" href="art/08-level-one.jpg"><img src="art/08-level-one.jpg" alt="All five hold six-star badges. On each badge, only the first progress segment is filled." width="508" height="336" loading="lazy"></a>
+  <a id="first-lesson" href="art/09-first-lesson.jpg"><img src="art/09-first-lesson.jpg" alt="The five concentrate on levitating a pebble. Beside them, a child floats a boulder while eating a peach." width="508" height="336" loading="lazy"></a>
+</main>
+<dialog aria-label="Artwork viewer"><img id="large" alt=""><button id="close" aria-label="Close viewer">×</button><button id="prev" aria-label="Previous image">‹</button><button id="next" aria-label="Next image">›</button></dialog>
+<script>
+const frames = [...document.querySelectorAll('main a')];
+const viewer = document.querySelector('dialog');
+const large = document.querySelector('#large');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  if (index < 0 || index >= frames.length) return;
+  current = index;
+  large.src = frames[index].href;
+  large.alt = frames[index].firstElementChild.alt;
+  prev.disabled = index === 0;
+  next.disabled = index === frames.length - 1;
+  if (!viewer.open) viewer.showModal();
+}
+frames.forEach((frame,index) => frame.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  show(index);
+});
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+document.querySelector('#close').onclick = () => viewer.close();
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') show(current - 1);
+  if (event.key === 'ArrowRight') show(current + 1);
+});
+</script>
+</html>
