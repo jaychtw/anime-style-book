@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141515">
+<title>The Two Disciples · Anime Style Book</title>
+<style>
+*{box-sizing:border-box}html{background:#141515;color-scheme:dark}body{margin:0}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.7vw,12px);max-width:1700px;padding:clamp(6px,1.4vw,24px);margin:auto}a,img{display:block;width:100%}a:focus-visible,button:focus-visible{outline:3px solid #ffd68a;outline-offset:2px}dialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:#101111;color:white}dialog[open]{display:grid;place-items:center}dialog img{width:100%;height:100%;object-fit:contain;min-height:0}button{position:absolute;width:46px;height:46px;border:1px solid #ffffff60;border-radius:50%;background:#131515bd;color:white;font:28px/1 system-ui;cursor:pointer}button:disabled{visibility:hidden}#close{right:14px;top:14px}#prev{left:14px;top:calc(50% - 23px)}#next{right:14px;top:calc(50% - 23px)}body:has(dialog[open]){overflow:hidden}@media(max-width:700px){main{grid-template-columns:1fr;max-width:560px}#prev,#next{top:auto;bottom:18px}}
+nav{padding:12px clamp(6px,1.4vw,24px) 0;max-width:1700px;margin:auto}nav a{display:inline-grid;width:44px;height:44px;place-items:center;color:#faf7ec;border:1px solid #555;border-radius:50%}nav svg{width:18px}
+main img{height:auto}
+</style>
+<nav aria-label="Album navigation"><a href="../" aria-label="All series" title="All series"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h7v7H1zm11 0h7v7h-7zM1 12h7v7H1zm11 0h7v7h-7z"/></svg></a></nav>
+<main aria-label="The Two Disciples concept album">
+  <a id="levy" href="art/01-levy.jpg"><img src="art/01-levy.jpg" alt="From the school gate, two disciples watch villagers kneel beneath imperial banners beside carts of grain." width="508" height="336"></a>
+  <a id="last-vigil" href="art/02-last-vigil.jpg"><img src="art/02-last-vigil.jpg" alt="The younger rests a hand on his companion’s shoulder as the elder holds their late master’s hand." width="508" height="336"></a>
+  <a id="seven-lamps" href="art/03-seven-lamps.jpg"><img src="art/03-seven-lamps.jpg" alt="Seven lamps burn beneath the master’s portrait. The elder receives the school seal while the younger looks toward red banners outside." width="508" height="336"></a>
+  <a id="two-loyalties" href="art/04-two-loyalties.jpg"><img src="art/04-two-loyalties.jpg" alt="The younger gestures toward the gathering in the valley. The elder opens his palm to show the seal." width="508" height="336" loading="lazy"></a>
+  <a id="twin-gates" href="art/05-twin-gates.jpg"><img src="art/05-twin-gates.jpg" alt="Side by side, they face two cavern gates, one lit gold and the other jade." width="508" height="336" loading="lazy"></a>
+  <a id="trial" href="art/06-trial.jpg"><img src="art/06-trial.jpg" alt="The elder crosses a narrow stone bridge alone toward a sunlit sanctuary." width="508" height="336" loading="lazy"></a>
+  <a id="tomes" href="art/07-tomes.jpg"><img src="art/07-tomes.jpg" alt="The younger looks back in the moonlight, clutching two green volumes bound in gold." width="508" height="336" loading="lazy"></a>
+  <a id="judgment" href="art/08-judgment.jpg"><img src="art/08-judgment.jpg" alt="A cord hangs from the empty bookstand. Holding the seal, the elder stands beneath a carving of scales and a downward sword." width="508" height="336" loading="lazy"></a>
+  <a id="pursuit" href="art/09-pursuit.jpg"><img src="art/09-pursuit.jpg" alt="At sunrise, the elder takes the mountain road with his sword still sheathed. His companion is already far ahead." width="508" height="336" loading="lazy"></a>
+</main>
+<dialog aria-label="Artwork viewer"><img id="large" alt=""><button id="close" aria-label="Close viewer">×</button><button id="prev" aria-label="Previous image">‹</button><button id="next" aria-label="Next image">›</button></dialog>
+<script>
+const frames = [...document.querySelectorAll('main a')];
+const viewer = document.querySelector('dialog');
+const large = document.querySelector('#large');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+function show(index) {
+  if (index < 0 || index >= frames.length) return;
+  current = index;
+  large.src = frames[index].href;
+  large.alt = frames[index].firstElementChild.alt;
+  prev.disabled = index === 0;
+  next.disabled = index === frames.length - 1;
+  if (!viewer.open) viewer.showModal();
+}
+frames.forEach((frame,index) => frame.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  show(index);
+});
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+document.querySelector('#close').onclick = () => viewer.close();
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') show(current - 1);
+  if (event.key === 'ArrowRight') show(current + 1);
+});
+</script>
+</html>
